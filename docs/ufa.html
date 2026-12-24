@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_27622c4ee58a4ff56d4cd53f06811d88 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <style>
+      .osm-credit-widget {position:fixed;bottom:8px;right:8px;z-index:9999;
+          display:flex;align-items:center;gap:6px;font:12px Arial,sans-serif;}
+      .osm-credit-text {background:rgba(255,255,255,.95);border-radius:4px;
+          padding:6px 9px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text a {color:#225d9a;text-decoration:none;}
+      .osm-credit-widget button {cursor:pointer;width:26px;height:26px;
+          border:1px solid #bbb;border-radius:50%;background:#fff;
+          color:#333;font-weight:bold;font-size:16px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text.osm-hidden {display:none;}
+    </style>
+    <div class="osm-credit-widget" role="group" aria-label="Информация об источнике карты">
+      <div class="osm-credit-text" id="osm-credit-text"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></div>
+      <button type="button" id="osm-credit-button" aria-label="Показать сведения о карте" aria-expanded="true">i</button>
+    </div>
+    <script>
+      (function () {
+        function init() {
+          var info = document.getElementById('osm-credit-text');
+          var button = document.getElementById('osm-credit-button');
+          if (!info || !button) return;
+          function show(value) {
+            info.classList.toggle('osm-hidden', !value);
+            button.setAttribute('aria-expanded', String(value));
+          }
+          button.addEventListener('click', function(){ show(info.classList.contains('osm-hidden')); });
+          setTimeout(function(){ show(false); }, 5000);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+      })();
+    </script>
+    
+    
+            <div class="folium-map" id="map_27622c4ee58a4ff56d4cd53f06811d88" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_27622c4ee58a4ff56d4cd53f06811d88 = L.map(
+                "map_27622c4ee58a4ff56d4cd53f06811d88",
+                {
+                    center: [54.74354128158175, 55.9894744948345],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": true,
+  "attributionControl": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_64f1c0d34c638498ef766c9792ac449a = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_64f1c0d34c638498ef766c9792ac449a.addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+            var circle_marker_9a5a2d499d9e72e6c25e9d6d2fa7f2c9 = L.circleMarker(
+                [54.752694762468, 56.021318435451],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_3c18758fe5da65f41e6f33e7865d28b5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_bf538a46552baa10dfc4136cb56a4eb4 = $(`<div id="html_bf538a46552baa10dfc4136cb56a4eb4" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Проспект Салавата Юлаева 95 (A)</div></div>`)[0];
+                popup_3c18758fe5da65f41e6f33e7865d28b5.setContent(html_bf538a46552baa10dfc4136cb56a4eb4);
+            
+        
+
+        circle_marker_9a5a2d499d9e72e6c25e9d6d2fa7f2c9.bindPopup(popup_3c18758fe5da65f41e6f33e7865d28b5)
+        ;
+
+        
+    
+    
+            circle_marker_9a5a2d499d9e72e6c25e9d6d2fa7f2c9.bindTooltip(
+                `<div>
+                     Проспект Салавата Юлаева 95 (A)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ec79099afd4d4c0e327cac2de9b69e2 = L.circleMarker(
+                [54.75261, 56.022253],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_d4b5adbcf19982d62ffd29c1810e4cb6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f0080a148db5531b571705f3c558d200 = $(`<div id="html_f0080a148db5531b571705f3c558d200" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Проспект Салавата Юлаева 60 (А)</div></div>`)[0];
+                popup_d4b5adbcf19982d62ffd29c1810e4cb6.setContent(html_f0080a148db5531b571705f3c558d200);
+            
+        
+
+        circle_marker_1ec79099afd4d4c0e327cac2de9b69e2.bindPopup(popup_d4b5adbcf19982d62ffd29c1810e4cb6)
+        ;
+
+        
+    
+    
+            circle_marker_1ec79099afd4d4c0e327cac2de9b69e2.bindTooltip(
+                `<div>
+                     Проспект Салавата Юлаева 60 (А)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2cecb36be79e70df5a5b8c4a999a564 = L.circleMarker(
+                [54.734333, 56.003247],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_32ebfdf5fcdeaff5a4aff88517060240 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_bc1a70cd1c4cb79f13c1550bc2086c72 = $(`<div id="html_bc1a70cd1c4cb79f13c1550bc2086c72" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Проспект Салавата Юлаева - ул. Районная 2-я (А)</div></div>`)[0];
+                popup_32ebfdf5fcdeaff5a4aff88517060240.setContent(html_bc1a70cd1c4cb79f13c1550bc2086c72);
+            
+        
+
+        circle_marker_e2cecb36be79e70df5a5b8c4a999a564.bindPopup(popup_32ebfdf5fcdeaff5a4aff88517060240)
+        ;
+
+        
+    
+    
+            circle_marker_e2cecb36be79e70df5a5b8c4a999a564.bindTooltip(
+                `<div>
+                     Проспект Салавата Юлаева - ул. Районная 2-я (А)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d48543eff364a03355606be36c6a72f9 = L.circleMarker(
+                [54.733011, 56.0025],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_bec2156e5e7fa46f84babf3e435f0752 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_65eaf99e8f38bc7242fb033fad3d8427 = $(`<div id="html_65eaf99e8f38bc7242fb033fad3d8427" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Проспект Салавата Юлаева - ул.Сагита Агиша (A)</div></div>`)[0];
+                popup_bec2156e5e7fa46f84babf3e435f0752.setContent(html_65eaf99e8f38bc7242fb033fad3d8427);
+            
+        
+
+        circle_marker_d48543eff364a03355606be36c6a72f9.bindPopup(popup_bec2156e5e7fa46f84babf3e435f0752)
+        ;
+
+        
+    
+    
+            circle_marker_d48543eff364a03355606be36c6a72f9.bindTooltip(
+                `<div>
+                     Проспект Салавата Юлаева - ул.Сагита Агиша (A)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f303663bcd6b73d786300c93155d5672 = L.circleMarker(
+                [54.738670233855, 55.982766151428],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_5641f6acacb45e683f2d4eb6cb8a1013 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_dceec5d774f7d47ae873a160c25514fc = $(`<div id="html_dceec5d774f7d47ae873a160c25514fc" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>50-летия Октября 34 - Проспект Октября</div></div>`)[0];
+                popup_5641f6acacb45e683f2d4eb6cb8a1013.setContent(html_dceec5d774f7d47ae873a160c25514fc);
+            
+        
+
+        circle_marker_f303663bcd6b73d786300c93155d5672.bindPopup(popup_5641f6acacb45e683f2d4eb6cb8a1013)
+        ;
+
+        
+    
+    
+            circle_marker_f303663bcd6b73d786300c93155d5672.bindTooltip(
+                `<div>
+                     50-летия Октября 34 - Проспект Октября
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_09149b9baa679c4a24fb0a108678918f = L.circleMarker(
+                [54.734902, 55.959448],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_86d3251a9685697f96710d442bc34369 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2a972a3b60ec2c5d61fd4d24a0a3440f = $(`<div id="html_2a972a3b60ec2c5d61fd4d24a0a3440f" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>50-летия Октября 2 - Революционная</div></div>`)[0];
+                popup_86d3251a9685697f96710d442bc34369.setContent(html_2a972a3b60ec2c5d61fd4d24a0a3440f);
+            
+        
+
+        circle_marker_09149b9baa679c4a24fb0a108678918f.bindPopup(popup_86d3251a9685697f96710d442bc34369)
+        ;
+
+        
+    
+    
+            circle_marker_09149b9baa679c4a24fb0a108678918f.bindTooltip(
+                `<div>
+                     50-летия Октября 2 - Революционная
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ce416967f0e18266401ddbc792f00bf = L.circleMarker(
+                [54.769652333816, 56.056285500526],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_8249a0ec47db114c6a14f2549ac8b4f2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_485c73f6dc2e09edf80ae8cffb819c12 = $(`<div id="html_485c73f6dc2e09edf80ae8cffb819c12" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Жукова 21 - Бикбая</div></div>`)[0];
+                popup_8249a0ec47db114c6a14f2549ac8b4f2.setContent(html_485c73f6dc2e09edf80ae8cffb819c12);
+            
+        
+
+        circle_marker_4ce416967f0e18266401ddbc792f00bf.bindPopup(popup_8249a0ec47db114c6a14f2549ac8b4f2)
+        ;
+
+        
+    
+    
+            circle_marker_4ce416967f0e18266401ddbc792f00bf.bindTooltip(
+                `<div>
+                     Жукова 21 - Бикбая
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_840c824458d0dbad9c5b98c6587d7b2a = L.circleMarker(
+                [54.713345048842, 55.996922850609],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_137d78e7066d5b966007112b927ebd5a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ead533c1f4556e65c4eb5384f13eb56d = $(`<div id="html_ead533c1f4556e65c4eb5384f13eb56d" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Менделеева 124 - Бакалинская</div></div>`)[0];
+                popup_137d78e7066d5b966007112b927ebd5a.setContent(html_ead533c1f4556e65c4eb5384f13eb56d);
+            
+        
+
+        circle_marker_840c824458d0dbad9c5b98c6587d7b2a.bindPopup(popup_137d78e7066d5b966007112b927ebd5a)
+        ;
+
+        
+    
+    
+            circle_marker_840c824458d0dbad9c5b98c6587d7b2a.bindTooltip(
+                `<div>
+                     Менделеева 124 - Бакалинская
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_264ada06384942267e48b9325fa4b2c8 = L.circleMarker(
+                [54.739616, 55.954984],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_166b3e51f123b1c96c44d34889a07d05 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_15ccdec6a83b2330804b3d522391d35e = $(`<div id="html_15ccdec6a83b2330804b3d522391d35e" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>ул. Ленина, рядом с домом №114, напротив</div></div>`)[0];
+                popup_166b3e51f123b1c96c44d34889a07d05.setContent(html_15ccdec6a83b2330804b3d522391d35e);
+            
+        
+
+        circle_marker_264ada06384942267e48b9325fa4b2c8.bindPopup(popup_166b3e51f123b1c96c44d34889a07d05)
+        ;
+
+        
+    
+    
+            circle_marker_264ada06384942267e48b9325fa4b2c8.bindTooltip(
+                `<div>
+                     ул. Ленина, рядом с домом №114, напротив
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_36abcb49c0773a309d12aa7f6b648f75 = L.circleMarker(
+                [54.755791, 56.004756],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_cc8d6203904403c6e5b0b8076c8f9574 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6f715bdda108748b473c35d49f54cdcb = $(`<div id="html_6f715bdda108748b473c35d49f54cdcb" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Пр. Октября, рядом с д. № 53А</div></div>`)[0];
+                popup_cc8d6203904403c6e5b0b8076c8f9574.setContent(html_6f715bdda108748b473c35d49f54cdcb);
+            
+        
+
+        circle_marker_36abcb49c0773a309d12aa7f6b648f75.bindPopup(popup_cc8d6203904403c6e5b0b8076c8f9574)
+        ;
+
+        
+    
+    
+            circle_marker_36abcb49c0773a309d12aa7f6b648f75.bindTooltip(
+                `<div>
+                     Пр. Октября, рядом с д. № 53А
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03402562d1b2f9690aa34bd9077f59b1 = L.circleMarker(
+                [54.795415, 56.03874],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_f7b7ed7c83557500ae227ab19a288136 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_63e04e30b0d68ecc4d2eb1b8373f88e3 = $(`<div id="html_63e04e30b0d68ecc4d2eb1b8373f88e3" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Пр. Октября, рядом с д. № 180</div></div>`)[0];
+                popup_f7b7ed7c83557500ae227ab19a288136.setContent(html_63e04e30b0d68ecc4d2eb1b8373f88e3);
+            
+        
+
+        circle_marker_03402562d1b2f9690aa34bd9077f59b1.bindPopup(popup_f7b7ed7c83557500ae227ab19a288136)
+        ;
+
+        
+    
+    
+            circle_marker_03402562d1b2f9690aa34bd9077f59b1.bindTooltip(
+                `<div>
+                     Пр. Октября, рядом с д. № 180
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8a7771c9f772e51cc074999d4b25690 = L.circleMarker(
+                [54.702455, 55.830473],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_27622c4ee58a4ff56d4cd53f06811d88);
+        
+    
+        var popup_fb280ccb956c4a700cd3e9e9a49cb29e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_69ba7a30e3051a71848af5177e38ef11 = $(`<div id="html_69ba7a30e3051a71848af5177e38ef11" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>пер. ул. Правды и ул. Ухтомского</div></div>`)[0];
+                popup_fb280ccb956c4a700cd3e9e9a49cb29e.setContent(html_69ba7a30e3051a71848af5177e38ef11);
+            
+        
+
+        circle_marker_c8a7771c9f772e51cc074999d4b25690.bindPopup(popup_fb280ccb956c4a700cd3e9e9a49cb29e)
+        ;
+
+        
+    
+    
+            circle_marker_c8a7771c9f772e51cc074999d4b25690.bindTooltip(
+                `<div>
+                     пер. ул. Правды и ул. Ухтомского
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            map_27622c4ee58a4ff56d4cd53f06811d88.fitBounds(
+                [[54.702455, 55.830473], [54.795415, 56.056285500526]],
+                {}
+            );
+        
+</script>
+</html>

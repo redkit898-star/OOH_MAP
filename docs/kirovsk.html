@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d6e9d12ed89fe22a94581b43343612fc {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <style>
+      .osm-credit-widget {position:fixed;bottom:8px;right:8px;z-index:9999;
+          display:flex;align-items:center;gap:6px;font:12px Arial,sans-serif;}
+      .osm-credit-text {background:rgba(255,255,255,.95);border-radius:4px;
+          padding:6px 9px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text a {color:#225d9a;text-decoration:none;}
+      .osm-credit-widget button {cursor:pointer;width:26px;height:26px;
+          border:1px solid #bbb;border-radius:50%;background:#fff;
+          color:#333;font-weight:bold;font-size:16px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text.osm-hidden {display:none;}
+    </style>
+    <div class="osm-credit-widget" role="group" aria-label="Информация об источнике карты">
+      <div class="osm-credit-text" id="osm-credit-text"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></div>
+      <button type="button" id="osm-credit-button" aria-label="Показать сведения о карте" aria-expanded="true">i</button>
+    </div>
+    <script>
+      (function () {
+        function init() {
+          var info = document.getElementById('osm-credit-text');
+          var button = document.getElementById('osm-credit-button');
+          if (!info || !button) return;
+          function show(value) {
+            info.classList.toggle('osm-hidden', !value);
+            button.setAttribute('aria-expanded', String(value));
+          }
+          button.addEventListener('click', function(){ show(info.classList.contains('osm-hidden')); });
+          setTimeout(function(){ show(false); }, 5000);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+      })();
+    </script>
+    
+    
+            <div class="folium-map" id="map_d6e9d12ed89fe22a94581b43343612fc" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d6e9d12ed89fe22a94581b43343612fc = L.map(
+                "map_d6e9d12ed89fe22a94581b43343612fc",
+                {
+                    center: [67.61623046162232, 33.67659330368033],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": true,
+  "attributionControl": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6a8aaeac7f24315b62033a51c39c7fd3 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6a8aaeac7f24315b62033a51c39c7fd3.addTo(map_d6e9d12ed89fe22a94581b43343612fc);
+        
+    
+            var circle_marker_bc26db20b59a7f3cb4aa063c5faf9b0b = L.circleMarker(
+                [67.615942966639, 33.673321008682],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_d6e9d12ed89fe22a94581b43343612fc);
+        
+    
+        var popup_fa5a8e471132e2d3ee7f501e52179a13 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_609fe93058e003b2d0635d68440eece1 = $(`<div id="html_609fe93058e003b2d0635d68440eece1" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>ул. Кондрикова, д.2  ( 1 )</div></div>`)[0];
+                popup_fa5a8e471132e2d3ee7f501e52179a13.setContent(html_609fe93058e003b2d0635d68440eece1);
+            
+        
+
+        circle_marker_bc26db20b59a7f3cb4aa063c5faf9b0b.bindPopup(popup_fa5a8e471132e2d3ee7f501e52179a13)
+        ;
+
+        
+    
+    
+            circle_marker_bc26db20b59a7f3cb4aa063c5faf9b0b.bindTooltip(
+                `<div>
+                     ул. Кондрикова, д.2  ( 1 )
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_20589badae429fc9621504cdc95d55b2 = L.circleMarker(
+                [67.61615531921, 33.676496744156],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_d6e9d12ed89fe22a94581b43343612fc);
+        
+    
+        var popup_431be00a2f9d12c3b1ee4801a73ff7e4 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6aed5111d4b0021c6a3236670c5dec64 = $(`<div id="html_6aed5111d4b0021c6a3236670c5dec64" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>ул. Кондрикова, д.3а  ( 2 )</div></div>`)[0];
+                popup_431be00a2f9d12c3b1ee4801a73ff7e4.setContent(html_6aed5111d4b0021c6a3236670c5dec64);
+            
+        
+
+        circle_marker_20589badae429fc9621504cdc95d55b2.bindPopup(popup_431be00a2f9d12c3b1ee4801a73ff7e4)
+        ;
+
+        
+    
+    
+            circle_marker_20589badae429fc9621504cdc95d55b2.bindTooltip(
+                `<div>
+                     ул. Кондрикова, д.3а  ( 2 )
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e51c3d963d53b1048c56836bed20829b = L.circleMarker(
+                [67.616593099018, 33.679962158203],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_d6e9d12ed89fe22a94581b43343612fc);
+        
+    
+        var popup_19ee183e7a9e196884a484621ab31ac4 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2ae7d0fbe4a3987ba0346463fb894fc9 = $(`<div id="html_2ae7d0fbe4a3987ba0346463fb894fc9" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>ул. Кондрикова, д.6   ( 4 )</div></div>`)[0];
+                popup_19ee183e7a9e196884a484621ab31ac4.setContent(html_2ae7d0fbe4a3987ba0346463fb894fc9);
+            
+        
+
+        circle_marker_e51c3d963d53b1048c56836bed20829b.bindPopup(popup_19ee183e7a9e196884a484621ab31ac4)
+        ;
+
+        
+    
+    
+            circle_marker_e51c3d963d53b1048c56836bed20829b.bindTooltip(
+                `<div>
+                     ул. Кондрикова, д.6   ( 4 )
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            map_d6e9d12ed89fe22a94581b43343612fc.fitBounds(
+                [[67.615942966639, 33.673321008682], [67.616593099018, 33.679962158203]],
+                {}
+            );
+        
+</script>
+</html>

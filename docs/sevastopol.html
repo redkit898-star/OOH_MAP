@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a1f5263a7a6e8384977b804299a7da22 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <style>
+      .osm-credit-widget {position:fixed;bottom:8px;right:8px;z-index:9999;
+          display:flex;align-items:center;gap:6px;font:12px Arial,sans-serif;}
+      .osm-credit-text {background:rgba(255,255,255,.95);border-radius:4px;
+          padding:6px 9px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text a {color:#225d9a;text-decoration:none;}
+      .osm-credit-widget button {cursor:pointer;width:26px;height:26px;
+          border:1px solid #bbb;border-radius:50%;background:#fff;
+          color:#333;font-weight:bold;font-size:16px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text.osm-hidden {display:none;}
+    </style>
+    <div class="osm-credit-widget" role="group" aria-label="Информация об источнике карты">
+      <div class="osm-credit-text" id="osm-credit-text"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></div>
+      <button type="button" id="osm-credit-button" aria-label="Показать сведения о карте" aria-expanded="true">i</button>
+    </div>
+    <script>
+      (function () {
+        function init() {
+          var info = document.getElementById('osm-credit-text');
+          var button = document.getElementById('osm-credit-button');
+          if (!info || !button) return;
+          function show(value) {
+            info.classList.toggle('osm-hidden', !value);
+            button.setAttribute('aria-expanded', String(value));
+          }
+          button.addEventListener('click', function(){ show(info.classList.contains('osm-hidden')); });
+          setTimeout(function(){ show(false); }, 5000);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+      })();
+    </script>
+    
+    
+            <div class="folium-map" id="map_a1f5263a7a6e8384977b804299a7da22" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a1f5263a7a6e8384977b804299a7da22 = L.map(
+                "map_a1f5263a7a6e8384977b804299a7da22",
+                {
+                    center: [44.58330035, 33.49127935],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": true,
+  "attributionControl": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_7021aae7b0bf251c41289baf22a8ffc3 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7021aae7b0bf251c41289baf22a8ffc3.addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+            var circle_marker_5bf77a2ff268b272d7ff7fa9ac41862b = L.circleMarker(
+                [44.568155, 33.458765],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_13d85d2ab014f135a67c911dc596066a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f4a85ac44c18e7fa13f93f4587a47767 = $(`<div id="html_f4a85ac44c18e7fa13f93f4587a47767" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, Камышовое ш., напротив 43/1а</div></div>`)[0];
+                popup_13d85d2ab014f135a67c911dc596066a.setContent(html_f4a85ac44c18e7fa13f93f4587a47767);
+            
+        
+
+        circle_marker_5bf77a2ff268b272d7ff7fa9ac41862b.bindPopup(popup_13d85d2ab014f135a67c911dc596066a)
+        ;
+
+        
+    
+    
+            circle_marker_5bf77a2ff268b272d7ff7fa9ac41862b.bindTooltip(
+                `<div>
+                     г. Севастополь, Камышовое ш., напротив 43/1а
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22ce8e8155c65cadeca655930cef1900 = L.circleMarker(
+                [44.593376, 33.530365],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_b61df52177b38b367e0c9848b85cc291 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_4d1778b7645f9eb7868f4f2e30bc504d = $(`<div id="html_4d1778b7645f9eb7868f4f2e30bc504d" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пересечение ул. Вокзальной и ул. Охотской</div></div>`)[0];
+                popup_b61df52177b38b367e0c9848b85cc291.setContent(html_4d1778b7645f9eb7868f4f2e30bc504d);
+            
+        
+
+        circle_marker_22ce8e8155c65cadeca655930cef1900.bindPopup(popup_b61df52177b38b367e0c9848b85cc291)
+        ;
+
+        
+    
+    
+            circle_marker_22ce8e8155c65cadeca655930cef1900.bindTooltip(
+                `<div>
+                     г. Севастополь, пересечение ул. Вокзальной и ул. Охотской
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7cbfd859d086f762a4cde8d6f707174 = L.circleMarker(
+                [44.605301, 33.53939],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_0c6f0300408f3c40e1d1491e4fd81307 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_06a3533bdf14066a5182538ca5a9db8d = $(`<div id="html_06a3533bdf14066a5182538ca5a9db8d" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пересечение ул. Героев Севастополя и ул. Брестской</div></div>`)[0];
+                popup_0c6f0300408f3c40e1d1491e4fd81307.setContent(html_06a3533bdf14066a5182538ca5a9db8d);
+            
+        
+
+        circle_marker_b7cbfd859d086f762a4cde8d6f707174.bindPopup(popup_0c6f0300408f3c40e1d1491e4fd81307)
+        ;
+
+        
+    
+    
+            circle_marker_b7cbfd859d086f762a4cde8d6f707174.bindTooltip(
+                `<div>
+                     г. Севастополь, пересечение ул. Героев Севастополя и ул. Брестской
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_120228b3caa9132b7e34a94d3772cf16 = L.circleMarker(
+                [44.591607, 33.487699],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_ad0d7a1fdf30f682a2deb46120768fe3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1b25623ddeb73798f2cde124c12e83de = $(`<div id="html_1b25623ddeb73798f2cde124c12e83de" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пересечение ул. Руднева и ул. Вакуленчука</div></div>`)[0];
+                popup_ad0d7a1fdf30f682a2deb46120768fe3.setContent(html_1b25623ddeb73798f2cde124c12e83de);
+            
+        
+
+        circle_marker_120228b3caa9132b7e34a94d3772cf16.bindPopup(popup_ad0d7a1fdf30f682a2deb46120768fe3)
+        ;
+
+        
+    
+    
+            circle_marker_120228b3caa9132b7e34a94d3772cf16.bindTooltip(
+                `<div>
+                     г. Севастополь, пересечение ул. Руднева и ул. Вакуленчука
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1960f789facba289868916fad61db68e = L.circleMarker(
+                [44.577109, 33.472256],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_797fcbab8f6d15a8d0b2900a4d80cceb = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ed003c9b5b61d1da8f37524dc308dae1 = $(`<div id="html_ed003c9b5b61d1da8f37524dc308dae1" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пересечение Фиолентовского ш. и ул. Александра Маринеско (восточный луч)</div></div>`)[0];
+                popup_797fcbab8f6d15a8d0b2900a4d80cceb.setContent(html_ed003c9b5b61d1da8f37524dc308dae1);
+            
+        
+
+        circle_marker_1960f789facba289868916fad61db68e.bindPopup(popup_797fcbab8f6d15a8d0b2900a4d80cceb)
+        ;
+
+        
+    
+    
+            circle_marker_1960f789facba289868916fad61db68e.bindTooltip(
+                `<div>
+                     г. Севастополь, пересечение Фиолентовского ш. и ул. Александра Маринеско (восточный луч)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24b5e4cdca7f062ec226b951a54d4a1c = L.circleMarker(
+                [44.594333, 33.447862],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_70cc0c2500a2231132f4ce1c597f863c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_dd2b9c091e8572996604c9f5de15df07 = $(`<div id="html_dd2b9c091e8572996604c9f5de15df07" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пр-т Героев Сталинграда (парковка в районе бухты Омега)</div></div>`)[0];
+                popup_70cc0c2500a2231132f4ce1c597f863c.setContent(html_dd2b9c091e8572996604c9f5de15df07);
+            
+        
+
+        circle_marker_24b5e4cdca7f062ec226b951a54d4a1c.bindPopup(popup_70cc0c2500a2231132f4ce1c597f863c)
+        ;
+
+        
+    
+    
+            circle_marker_24b5e4cdca7f062ec226b951a54d4a1c.bindTooltip(
+                `<div>
+                     г. Севастополь, пр-т Героев Сталинграда (парковка в районе бухты Омега)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a14d38b0173c178e9895f1666ea02952 = L.circleMarker(
+                [44.588774, 33.480279],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_1806dbd171bf83df6b7a2eff260ded67 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_da5387ded0825a6ddf35080d2895f637 = $(`<div id="html_da5387ded0825a6ddf35080d2895f637" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, ул. Вакуленчука, у д. 26, к. 4</div></div>`)[0];
+                popup_1806dbd171bf83df6b7a2eff260ded67.setContent(html_da5387ded0825a6ddf35080d2895f637);
+            
+        
+
+        circle_marker_a14d38b0173c178e9895f1666ea02952.bindPopup(popup_1806dbd171bf83df6b7a2eff260ded67)
+        ;
+
+        
+    
+    
+            circle_marker_a14d38b0173c178e9895f1666ea02952.bindTooltip(
+                `<div>
+                     г. Севастополь, ул. Вакуленчука, у д. 26, к. 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_791519ad35c440230ed7ff17fb90ff4d = L.circleMarker(
+                [44.602885, 33.503639],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_91304ca63a431eb4f139e3acfd814944 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_17b3b2471e10c66707d38276dd5544e7 = $(`<div id="html_17b3b2471e10c66707d38276dd5544e7" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, ул. Пожарова, напротив д. 26</div></div>`)[0];
+                popup_91304ca63a431eb4f139e3acfd814944.setContent(html_17b3b2471e10c66707d38276dd5544e7);
+            
+        
+
+        circle_marker_791519ad35c440230ed7ff17fb90ff4d.bindPopup(popup_91304ca63a431eb4f139e3acfd814944)
+        ;
+
+        
+    
+    
+            circle_marker_791519ad35c440230ed7ff17fb90ff4d.bindTooltip(
+                `<div>
+                     г. Севастополь, ул. Пожарова, напротив д. 26
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_143356709b3ca0955677534e6a7fb58b = L.circleMarker(
+                [44.563752, 33.525695],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_9597c3719448c0d5f9fd9298dde099a6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_3e91577f35529cf4676d05d99f66d0ae = $(`<div id="html_3e91577f35529cf4676d05d99f66d0ae" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пр-т Генерала Острякова, у д. 143 (конец дома)</div></div>`)[0];
+                popup_9597c3719448c0d5f9fd9298dde099a6.setContent(html_3e91577f35529cf4676d05d99f66d0ae);
+            
+        
+
+        circle_marker_143356709b3ca0955677534e6a7fb58b.bindPopup(popup_9597c3719448c0d5f9fd9298dde099a6)
+        ;
+
+        
+    
+    
+            circle_marker_143356709b3ca0955677534e6a7fb58b.bindTooltip(
+                `<div>
+                     г. Севастополь, пр-т Генерала Острякова, у д. 143 (конец дома)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19e64f944f3239822c0053668957d41b = L.circleMarker(
+                [44.58804, 33.443525],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_2b9888ee09397bf7c24b905483d9264b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9f32ec8ea76d6d0fd769d1064f2f37b5 = $(`<div id="html_9f32ec8ea76d6d0fd769d1064f2f37b5" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пр-т Героев Сталинграда, у д. 44</div></div>`)[0];
+                popup_2b9888ee09397bf7c24b905483d9264b.setContent(html_9f32ec8ea76d6d0fd769d1064f2f37b5);
+            
+        
+
+        circle_marker_19e64f944f3239822c0053668957d41b.bindPopup(popup_2b9888ee09397bf7c24b905483d9264b)
+        ;
+
+        
+    
+    
+            circle_marker_19e64f944f3239822c0053668957d41b.bindTooltip(
+                `<div>
+                     г. Севастополь, пр-т Героев Сталинграда, у д. 44
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24d989798eec88a3d9a05a9c3aac4eeb = L.circleMarker(
+                [44.587077, 33.507507],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_3aa341ef756aa2269d50dc37f171cddd = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_706a903461a1d9c7e3134d33533a1ea3 = $(`<div id="html_706a903461a1d9c7e3134d33533a1ea3" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, ул. Льва Толстого, напротив д. 62а</div></div>`)[0];
+                popup_3aa341ef756aa2269d50dc37f171cddd.setContent(html_706a903461a1d9c7e3134d33533a1ea3);
+            
+        
+
+        circle_marker_24d989798eec88a3d9a05a9c3aac4eeb.bindPopup(popup_3aa341ef756aa2269d50dc37f171cddd)
+        ;
+
+        
+    
+    
+            circle_marker_24d989798eec88a3d9a05a9c3aac4eeb.bindTooltip(
+                `<div>
+                     г. Севастополь, ул. Льва Толстого, напротив д. 62а
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e855dc143691f534c70fa8c799a9c2b7 = L.circleMarker(
+                [44.55537, 33.51172],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_a33745f389bcc3239e8cfbe86460c6f6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e288a4876600b34b762a56b24860424f = $(`<div id="html_e288a4876600b34b762a56b24860424f" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пересечение Камышового ш. с ул. Индустриальной (южный луч)</div></div>`)[0];
+                popup_a33745f389bcc3239e8cfbe86460c6f6.setContent(html_e288a4876600b34b762a56b24860424f);
+            
+        
+
+        circle_marker_e855dc143691f534c70fa8c799a9c2b7.bindPopup(popup_a33745f389bcc3239e8cfbe86460c6f6)
+        ;
+
+        
+    
+    
+            circle_marker_e855dc143691f534c70fa8c799a9c2b7.bindTooltip(
+                `<div>
+                     г. Севастополь, пересечение Камышового ш. с ул. Индустриальной (южный луч)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d6762fc27091b9e82cd13a5440c175f = L.circleMarker(
+                [44.57482, 33.51483],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_279723eab2bb59802731064afd65aeff = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f74bd7c49727e6bfd2b9724e9e0a0193 = $(`<div id="html_f74bd7c49727e6bfd2b9724e9e0a0193" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пересечение ул. Хрусталева и ул. Павла Силаева</div></div>`)[0];
+                popup_279723eab2bb59802731064afd65aeff.setContent(html_f74bd7c49727e6bfd2b9724e9e0a0193);
+            
+        
+
+        circle_marker_7d6762fc27091b9e82cd13a5440c175f.bindPopup(popup_279723eab2bb59802731064afd65aeff)
+        ;
+
+        
+    
+    
+            circle_marker_7d6762fc27091b9e82cd13a5440c175f.bindTooltip(
+                `<div>
+                     г. Севастополь, пересечение ул. Хрусталева и ул. Павла Силаева
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_21c3e92fb29a9931f320397ee722ee3b = L.circleMarker(
+                [44.599185, 33.490687],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_c6c87ac4f2415609896ff1bc41e8bd71 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_693fd902ec36e2961243e866962af04d = $(`<div id="html_693fd902ec36e2961243e866962af04d" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пл. 50-летия СССР</div></div>`)[0];
+                popup_c6c87ac4f2415609896ff1bc41e8bd71.setContent(html_693fd902ec36e2961243e866962af04d);
+            
+        
+
+        circle_marker_21c3e92fb29a9931f320397ee722ee3b.bindPopup(popup_c6c87ac4f2415609896ff1bc41e8bd71)
+        ;
+
+        
+    
+    
+            circle_marker_21c3e92fb29a9931f320397ee722ee3b.bindTooltip(
+                `<div>
+                     г. Севастополь, пл. 50-летия СССР
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f86f9414e8179df51d047df88bd3821 = L.circleMarker(
+                [44.575704, 33.520193],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_f4ce5bc94975d5241952273cae13c67f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_228c89f766bfed8ba28d1e78a8ee94b6 = $(`<div id="html_228c89f766bfed8ba28d1e78a8ee94b6" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пр-т Генерала Острякова, напротив д. 90</div></div>`)[0];
+                popup_f4ce5bc94975d5241952273cae13c67f.setContent(html_228c89f766bfed8ba28d1e78a8ee94b6);
+            
+        
+
+        circle_marker_2f86f9414e8179df51d047df88bd3821.bindPopup(popup_f4ce5bc94975d5241952273cae13c67f)
+        ;
+
+        
+    
+    
+            circle_marker_2f86f9414e8179df51d047df88bd3821.bindTooltip(
+                `<div>
+                     г. Севастополь, пр-т Генерала Острякова, напротив д. 90
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2698531273f467d3f9fe4dc2400fb65d = L.circleMarker(
+                [44.597139, 33.458475],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_074755df764723f242b2907d2a36f19c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_05bb53c97d76b60b3c7e43676e1c172d = $(`<div id="html_05bb53c97d76b60b3c7e43676e1c172d" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, ул. Адмирала Фадеева, у д. 48</div></div>`)[0];
+                popup_074755df764723f242b2907d2a36f19c.setContent(html_05bb53c97d76b60b3c7e43676e1c172d);
+            
+        
+
+        circle_marker_2698531273f467d3f9fe4dc2400fb65d.bindPopup(popup_074755df764723f242b2907d2a36f19c)
+        ;
+
+        
+    
+    
+            circle_marker_2698531273f467d3f9fe4dc2400fb65d.bindTooltip(
+                `<div>
+                     г. Севастополь, ул. Адмирала Фадеева, у д. 48
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_30213333073690d8499b3653dcbbcd3d = L.circleMarker(
+                [44.58996, 33.46078],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_7de80c8602926d7768e4bb51e28a5831 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_17febe53ad4db288a4d7300f8c05b919 = $(`<div id="html_17febe53ad4db288a4d7300f8c05b919" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пр-т Октябрьской революции, у д. 38, блок № 2</div></div>`)[0];
+                popup_7de80c8602926d7768e4bb51e28a5831.setContent(html_17febe53ad4db288a4d7300f8c05b919);
+            
+        
+
+        circle_marker_30213333073690d8499b3653dcbbcd3d.bindPopup(popup_7de80c8602926d7768e4bb51e28a5831)
+        ;
+
+        
+    
+    
+            circle_marker_30213333073690d8499b3653dcbbcd3d.bindTooltip(
+                `<div>
+                     г. Севастополь, пр-т Октябрьской революции, у д. 38, блок № 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca1f74d7eca71fe06085530f99db7a30 = L.circleMarker(
+                [44.5811, 33.48362],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_701e1b633c7847b24b3ebb9bb611aaa9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_21bf19e22ecc0122d13a22c7dfcc51bf = $(`<div id="html_21bf19e22ecc0122d13a22c7dfcc51bf" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, ул. Отрадная, у д. 1а по Фиолентовскому ш.</div></div>`)[0];
+                popup_701e1b633c7847b24b3ebb9bb611aaa9.setContent(html_21bf19e22ecc0122d13a22c7dfcc51bf);
+            
+        
+
+        circle_marker_ca1f74d7eca71fe06085530f99db7a30.bindPopup(popup_701e1b633c7847b24b3ebb9bb611aaa9)
+        ;
+
+        
+    
+    
+            circle_marker_ca1f74d7eca71fe06085530f99db7a30.bindTooltip(
+                `<div>
+                     г. Севастополь, ул. Отрадная, у д. 1а по Фиолентовскому ш.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_499d3fa0c156e502f145f300ec5e9474 = L.circleMarker(
+                [44.55001, 33.53124],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_0f2da5fe19db0167aa06e442a42085c7 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_74f03f3ec3368a58eb3d6777406ce26c = $(`<div id="html_74f03f3ec3368a58eb3d6777406ce26c" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, в районе 5 км Балаклавского ш., напротив д. 262/3 по пр-ту Генерала Острякова</div></div>`)[0];
+                popup_0f2da5fe19db0167aa06e442a42085c7.setContent(html_74f03f3ec3368a58eb3d6777406ce26c);
+            
+        
+
+        circle_marker_499d3fa0c156e502f145f300ec5e9474.bindPopup(popup_0f2da5fe19db0167aa06e442a42085c7)
+        ;
+
+        
+    
+    
+            circle_marker_499d3fa0c156e502f145f300ec5e9474.bindTooltip(
+                `<div>
+                     г. Севастополь, в районе 5 км Балаклавского ш., напротив д. 262/3 по пр-ту Генерала Острякова
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4d24cc87f123382fe3965b729deb12d = L.circleMarker(
+                [44.58231, 33.45706],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_a1f5263a7a6e8384977b804299a7da22);
+        
+    
+        var popup_ea8f6fe09a808c32daa37f5768b19693 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b049d006a57f5bccb676e9f5d5a41054 = $(`<div id="html_b049d006a57f5bccb676e9f5d5a41054" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Севастополь, пересечение пр-та Столетовского и ул. Колобова</div></div>`)[0];
+                popup_ea8f6fe09a808c32daa37f5768b19693.setContent(html_b049d006a57f5bccb676e9f5d5a41054);
+            
+        
+
+        circle_marker_f4d24cc87f123382fe3965b729deb12d.bindPopup(popup_ea8f6fe09a808c32daa37f5768b19693)
+        ;
+
+        
+    
+    
+            circle_marker_f4d24cc87f123382fe3965b729deb12d.bindTooltip(
+                `<div>
+                     г. Севастополь, пересечение пр-та Столетовского и ул. Колобова
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            map_a1f5263a7a6e8384977b804299a7da22.fitBounds(
+                [[44.55001, 33.443525], [44.605301, 33.53939]],
+                {}
+            );
+        
+</script>
+</html>

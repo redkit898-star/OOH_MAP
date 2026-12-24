@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f26a144e86fa6f2177a1645ecaa64678 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <style>
+      .osm-credit-widget {position:fixed;bottom:8px;right:8px;z-index:9999;
+          display:flex;align-items:center;gap:6px;font:12px Arial,sans-serif;}
+      .osm-credit-text {background:rgba(255,255,255,.95);border-radius:4px;
+          padding:6px 9px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text a {color:#225d9a;text-decoration:none;}
+      .osm-credit-widget button {cursor:pointer;width:26px;height:26px;
+          border:1px solid #bbb;border-radius:50%;background:#fff;
+          color:#333;font-weight:bold;font-size:16px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text.osm-hidden {display:none;}
+    </style>
+    <div class="osm-credit-widget" role="group" aria-label="Информация об источнике карты">
+      <div class="osm-credit-text" id="osm-credit-text"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></div>
+      <button type="button" id="osm-credit-button" aria-label="Показать сведения о карте" aria-expanded="true">i</button>
+    </div>
+    <script>
+      (function () {
+        function init() {
+          var info = document.getElementById('osm-credit-text');
+          var button = document.getElementById('osm-credit-button');
+          if (!info || !button) return;
+          function show(value) {
+            info.classList.toggle('osm-hidden', !value);
+            button.setAttribute('aria-expanded', String(value));
+          }
+          button.addEventListener('click', function(){ show(info.classList.contains('osm-hidden')); });
+          setTimeout(function(){ show(false); }, 5000);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+      })();
+    </script>
+    
+    
+            <div class="folium-map" id="map_f26a144e86fa6f2177a1645ecaa64678" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f26a144e86fa6f2177a1645ecaa64678 = L.map(
+                "map_f26a144e86fa6f2177a1645ecaa64678",
+                {
+                    center: [51.66834612430457, 39.19620855526164],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": true,
+  "attributionControl": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4fad45ce58f85ad2b82893bb3af0cd30 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4fad45ce58f85ad2b82893bb3af0cd30.addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+            var circle_marker_872e81e8a212a456445540db03cb29d8 = L.circleMarker(
+                [51.663467904109, 39.201713222965],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_3e15603b58a41a4caa698e235de49ebc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1b7a0a039327258866ada30af567f407 = $(`<div id="html_1b7a0a039327258866ada30af567f407" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Средне-Московская ул., пересечение с ул.Пушкинская, при движении от ул.Кольцовской</div></div>`)[0];
+                popup_3e15603b58a41a4caa698e235de49ebc.setContent(html_1b7a0a039327258866ada30af567f407);
+            
+        
+
+        circle_marker_872e81e8a212a456445540db03cb29d8.bindPopup(popup_3e15603b58a41a4caa698e235de49ebc)
+        ;
+
+        
+    
+    
+            circle_marker_872e81e8a212a456445540db03cb29d8.bindTooltip(
+                `<div>
+                     Средне-Московская ул., пересечение с ул.Пушкинская, при движении от ул.Кольцовской
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_08e02853015003a6a1d85fb14ac1b09c = L.circleMarker(
+                [51.635294200055, 39.172418117523],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_b331dcf9b04cf825cab2884c022ef060 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_bf8fb526e77ead0a2033c3bb4c404afd = $(`<div id="html_bf8fb526e77ead0a2033c3bb4c404afd" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Острогожская ул., 1, пересечение с ул.Матросова, справа при движении к ул.Грамши</div></div>`)[0];
+                popup_b331dcf9b04cf825cab2884c022ef060.setContent(html_bf8fb526e77ead0a2033c3bb4c404afd);
+            
+        
+
+        circle_marker_08e02853015003a6a1d85fb14ac1b09c.bindPopup(popup_b331dcf9b04cf825cab2884c022ef060)
+        ;
+
+        
+    
+    
+            circle_marker_08e02853015003a6a1d85fb14ac1b09c.bindTooltip(
+                `<div>
+                     Острогожская ул., 1, пересечение с ул.Матросова, справа при движении к ул.Грамши
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9fc04f3bc4ea2fff37ba2f33982e2f68 = L.circleMarker(
+                [51.672187702111, 39.154604673604],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_9e46f5ade1fa75aace30dc283e107411 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_cbbdd9b35ea0be4ecb89c2d5edfed3bb = $(`<div id="html_cbbdd9b35ea0be4ecb89c2d5edfed3bb" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>9 Января ул., пересечение с ул. Машиностроителей, у &quot;Пивзавода&quot;, справа при движении в центр</div></div>`)[0];
+                popup_9e46f5ade1fa75aace30dc283e107411.setContent(html_cbbdd9b35ea0be4ecb89c2d5edfed3bb);
+            
+        
+
+        circle_marker_9fc04f3bc4ea2fff37ba2f33982e2f68.bindPopup(popup_9e46f5ade1fa75aace30dc283e107411)
+        ;
+
+        
+    
+    
+            circle_marker_9fc04f3bc4ea2fff37ba2f33982e2f68.bindTooltip(
+                `<div>
+                     9 Января ул., пересечение с ул. Машиностроителей, у &quot;Пивзавода&quot;, справа при движении в центр
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04fb4054337c800705e0932db00bb328 = L.circleMarker(
+                [51.687203873878, 39.265072345734],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_1da7bf0bf1d5a0ea750c52585ac016c1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8d0f84095c8a49ddc12b86f0d320d254 = $(`<div id="html_8d0f84095c8a49ddc12b86f0d320d254" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Ленинский п-т, транспортная развязка с ул.Остужева</div></div>`)[0];
+                popup_1da7bf0bf1d5a0ea750c52585ac016c1.setContent(html_8d0f84095c8a49ddc12b86f0d320d254);
+            
+        
+
+        circle_marker_04fb4054337c800705e0932db00bb328.bindPopup(popup_1da7bf0bf1d5a0ea750c52585ac016c1)
+        ;
+
+        
+    
+    
+            circle_marker_04fb4054337c800705e0932db00bb328.bindTooltip(
+                `<div>
+                     Ленинский п-т, транспортная развязка с ул.Остужева
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ebd08b7456261c8fff5b6dce7a3f41a = L.circleMarker(
+                [51.671211093298, 39.256065487862],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_31a627753da73215f1e31afb00eaa996 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_605e62eba8350269a46481c1fbc493b4 = $(`<div id="html_605e62eba8350269a46481c1fbc493b4" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Димитрова ул., 75, пересечение с Ленинградской ул., 100м до ТЦ&quot;Придача&quot;, справа при движении к Ленинскому пр-ту</div></div>`)[0];
+                popup_31a627753da73215f1e31afb00eaa996.setContent(html_605e62eba8350269a46481c1fbc493b4);
+            
+        
+
+        circle_marker_0ebd08b7456261c8fff5b6dce7a3f41a.bindPopup(popup_31a627753da73215f1e31afb00eaa996)
+        ;
+
+        
+    
+    
+            circle_marker_0ebd08b7456261c8fff5b6dce7a3f41a.bindTooltip(
+                `<div>
+                     Димитрова ул., 75, пересечение с Ленинградской ул., 100м до ТЦ&quot;Придача&quot;, справа при движении к Ленинскому пр-ту
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a916acfffb8bd74c02368e00fc28665 = L.circleMarker(
+                [51.692166093533, 39.225311279297],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_a522d87be86dbd20a7ee87312a67cd6e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ea8a19db0f716a8b775484d7719dfd1f = $(`<div id="html_ea8a19db0f716a8b775484d7719dfd1f" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Ленина ул, напротив д.12 - СК &quot;Динамо&quot;, справа при движении из центра</div></div>`)[0];
+                popup_a522d87be86dbd20a7ee87312a67cd6e.setContent(html_ea8a19db0f716a8b775484d7719dfd1f);
+            
+        
+
+        circle_marker_3a916acfffb8bd74c02368e00fc28665.bindPopup(popup_a522d87be86dbd20a7ee87312a67cd6e)
+        ;
+
+        
+    
+    
+            circle_marker_3a916acfffb8bd74c02368e00fc28665.bindTooltip(
+                `<div>
+                     Ленина ул, напротив д.12 - СК &quot;Динамо&quot;, справа при движении из центра
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5270b00709dc04a1fbf8a9be852dc6d = L.circleMarker(
+                [51.65337558704, 39.17359828949],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_74abb056be264c8bc809cd67a80dd9b6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f11a36cb49a2ce30e76879666497af91 = $(`<div id="html_f11a36cb49a2ce30e76879666497af91" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Ворошилова ул., 5, справа при движени в центр</div></div>`)[0];
+                popup_74abb056be264c8bc809cd67a80dd9b6.setContent(html_f11a36cb49a2ce30e76879666497af91);
+            
+        
+
+        circle_marker_a5270b00709dc04a1fbf8a9be852dc6d.bindPopup(popup_74abb056be264c8bc809cd67a80dd9b6)
+        ;
+
+        
+    
+    
+            circle_marker_a5270b00709dc04a1fbf8a9be852dc6d.bindTooltip(
+                `<div>
+                     Ворошилова ул., 5, справа при движени в центр
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dba670cfb0a64cfaa866f9fa7ceddc72 = L.circleMarker(
+                [51.665661509875, 39.190335273743],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_9dd6c46345a313cddc4b31be1bc68e9f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9d5c6c90d01379e1a1cdcf9b02cc10f9 = $(`<div id="html_9d5c6c90d01379e1a1cdcf9b02cc10f9" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Кольцовская ул., 37/1, у ТЦ &quot;Галерея Чижова&quot;, справа при движении к ул.Плеханова</div></div>`)[0];
+                popup_9dd6c46345a313cddc4b31be1bc68e9f.setContent(html_9d5c6c90d01379e1a1cdcf9b02cc10f9);
+            
+        
+
+        circle_marker_dba670cfb0a64cfaa866f9fa7ceddc72.bindPopup(popup_9dd6c46345a313cddc4b31be1bc68e9f)
+        ;
+
+        
+    
+    
+            circle_marker_dba670cfb0a64cfaa866f9fa7ceddc72.bindTooltip(
+                `<div>
+                     Кольцовская ул., 37/1, у ТЦ &quot;Галерея Чижова&quot;, справа при движении к ул.Плеханова
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_592633499e58c939823b599fc3a3f442 = L.circleMarker(
+                [51.643323360201, 39.153567552567],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_8766c317b005ae36ecea15522b214ecc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_548202f07936808ea1542fd629392690 = $(`<div id="html_548202f07936808ea1542fd629392690" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Матросова ул., 98, пересечение с ул.Ворошилова, слева при движении от ул.Героев Сибиряков</div></div>`)[0];
+                popup_8766c317b005ae36ecea15522b214ecc.setContent(html_548202f07936808ea1542fd629392690);
+            
+        
+
+        circle_marker_592633499e58c939823b599fc3a3f442.bindPopup(popup_8766c317b005ae36ecea15522b214ecc)
+        ;
+
+        
+    
+    
+            circle_marker_592633499e58c939823b599fc3a3f442.bindTooltip(
+                `<div>
+                     Матросова ул., 98, пересечение с ул.Ворошилова, слева при движении от ул.Героев Сибиряков
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_185ea019732f26632dbe965d29996f09 = L.circleMarker(
+                [51.692511343621, 39.126724004745],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_eff84ba92131a73c9339dc5af2eacec8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_0a69a802374504d69d8a58002348a653 = $(`<div id="html_0a69a802374504d69d8a58002348a653" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Антонова-Овсеенко ул., поворот на ул. 45-й Стрелковй Дивизии, слева при движении к ул. 9 января</div></div>`)[0];
+                popup_eff84ba92131a73c9339dc5af2eacec8.setContent(html_0a69a802374504d69d8a58002348a653);
+            
+        
+
+        circle_marker_185ea019732f26632dbe965d29996f09.bindPopup(popup_eff84ba92131a73c9339dc5af2eacec8)
+        ;
+
+        
+    
+    
+            circle_marker_185ea019732f26632dbe965d29996f09.bindTooltip(
+                `<div>
+                     Антонова-Овсеенко ул., поворот на ул. 45-й Стрелковй Дивизии, слева при движении к ул. 9 января
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb1602100a350e2bbbf4ca664ee9ea65 = L.circleMarker(
+                [51.695716849806, 39.19627904892],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_5628f4e5b474a5f5463a19c6c0f9f13f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9e72bfebd5c8175a9a1254bf10ac3e14 = $(`<div id="html_9e72bfebd5c8175a9a1254bf10ac3e14" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>45-й Стрелковой Дивизии, 59, пересечение с ул.Шишкова, слева при движении к Московскому пр-ту</div></div>`)[0];
+                popup_5628f4e5b474a5f5463a19c6c0f9f13f.setContent(html_9e72bfebd5c8175a9a1254bf10ac3e14);
+            
+        
+
+        circle_marker_eb1602100a350e2bbbf4ca664ee9ea65.bindPopup(popup_5628f4e5b474a5f5463a19c6c0f9f13f)
+        ;
+
+        
+    
+    
+            circle_marker_eb1602100a350e2bbbf4ca664ee9ea65.bindTooltip(
+                `<div>
+                     45-й Стрелковой Дивизии, 59, пересечение с ул.Шишкова, слева при движении к Московскому пр-ту
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbe4beec4f3867e692adfec6759edf9b = L.circleMarker(
+                [51.657124268142, 39.158318507371],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_b7dcaec28d472b3301075bde02b928a1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8c63cae30423f06aecd45dba237e6d0b = $(`<div id="html_8c63cae30423f06aecd45dba237e6d0b" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>ул. Космонавтов 27г ТЦ Небо (слева)</div></div>`)[0];
+                popup_b7dcaec28d472b3301075bde02b928a1.setContent(html_8c63cae30423f06aecd45dba237e6d0b);
+            
+        
+
+        circle_marker_bbe4beec4f3867e692adfec6759edf9b.bindPopup(popup_b7dcaec28d472b3301075bde02b928a1)
+        ;
+
+        
+    
+    
+            circle_marker_bbe4beec4f3867e692adfec6759edf9b.bindTooltip(
+                `<div>
+                     ул. Космонавтов 27г ТЦ Небо (слева)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cdc2a6af8850ab1c49984466f1ec0f29 = L.circleMarker(
+                [51.634641954595, 39.290171969842],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_d2c8b3c9e9607cec4e53fda78b58d71c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_436165aaca3aeff2a52eb7ff688cdbdc = $(`<div id="html_436165aaca3aeff2a52eb7ff688cdbdc" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>ул. Ильюшина – ул. Шидловского</div></div>`)[0];
+                popup_d2c8b3c9e9607cec4e53fda78b58d71c.setContent(html_436165aaca3aeff2a52eb7ff688cdbdc);
+            
+        
+
+        circle_marker_cdc2a6af8850ab1c49984466f1ec0f29.bindPopup(popup_d2c8b3c9e9607cec4e53fda78b58d71c)
+        ;
+
+        
+    
+    
+            circle_marker_cdc2a6af8850ab1c49984466f1ec0f29.bindTooltip(
+                `<div>
+                     ул. Ильюшина – ул. Шидловского
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a98f38178496c93e3dd043561d45796 = L.circleMarker(
+                [51.69296, 39.18274],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_f26a144e86fa6f2177a1645ecaa64678);
+        
+    
+        var popup_a41fd5600c030c54771bfa3768202282 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7ac92db00c953eed03a8d262fb639a59 = $(`<div id="html_7ac92db00c953eed03a8d262fb639a59" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>Московский пр-т, 19е, слева при движении из центра</div></div>`)[0];
+                popup_a41fd5600c030c54771bfa3768202282.setContent(html_7ac92db00c953eed03a8d262fb639a59);
+            
+        
+
+        circle_marker_1a98f38178496c93e3dd043561d45796.bindPopup(popup_a41fd5600c030c54771bfa3768202282)
+        ;
+
+        
+    
+    
+            circle_marker_1a98f38178496c93e3dd043561d45796.bindTooltip(
+                `<div>
+                     Московский пр-т, 19е, слева при движении из центра
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            map_f26a144e86fa6f2177a1645ecaa64678.fitBounds(
+                [[51.634641954595, 39.126724004745], [51.695716849806, 39.290171969842]],
+                {}
+            );
+        
+</script>
+</html>

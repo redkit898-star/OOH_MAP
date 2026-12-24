@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_827ecb12ac5b032f5dbf86af902b84e3 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <style>
+      .osm-credit-widget {position:fixed;bottom:8px;right:8px;z-index:9999;
+          display:flex;align-items:center;gap:6px;font:12px Arial,sans-serif;}
+      .osm-credit-text {background:rgba(255,255,255,.95);border-radius:4px;
+          padding:6px 9px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text a {color:#225d9a;text-decoration:none;}
+      .osm-credit-widget button {cursor:pointer;width:26px;height:26px;
+          border:1px solid #bbb;border-radius:50%;background:#fff;
+          color:#333;font-weight:bold;font-size:16px;box-shadow:0 1px 5px #0003;}
+      .osm-credit-text.osm-hidden {display:none;}
+    </style>
+    <div class="osm-credit-widget" role="group" aria-label="Информация об источнике карты">
+      <div class="osm-credit-text" id="osm-credit-text"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></div>
+      <button type="button" id="osm-credit-button" aria-label="Показать сведения о карте" aria-expanded="true">i</button>
+    </div>
+    <script>
+      (function () {
+        function init() {
+          var info = document.getElementById('osm-credit-text');
+          var button = document.getElementById('osm-credit-button');
+          if (!info || !button) return;
+          function show(value) {
+            info.classList.toggle('osm-hidden', !value);
+            button.setAttribute('aria-expanded', String(value));
+          }
+          button.addEventListener('click', function(){ show(info.classList.contains('osm-hidden')); });
+          setTimeout(function(){ show(false); }, 5000);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+      })();
+    </script>
+    
+    
+            <div class="folium-map" id="map_827ecb12ac5b032f5dbf86af902b84e3" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_827ecb12ac5b032f5dbf86af902b84e3 = L.map(
+                "map_827ecb12ac5b032f5dbf86af902b84e3",
+                {
+                    center: [45.04709330000001, 39.0042184],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": true,
+  "attributionControl": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_85c7c6b554da02185dd4a7f07ab74ce9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_85c7c6b554da02185dd4a7f07ab74ce9.addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+            var circle_marker_5da8847d518e48d8f72c10133732fac6 = L.circleMarker(
+                [45.055147, 39.003633],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_d0c3c1bb7658618df2fbf602723a322a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_bb037bea95cbe84c10d3d9b4b13a3aff = $(`<div id="html_bb037bea95cbe84c10d3d9b4b13a3aff" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, ЗИП, ул. 40 лет Победы, напротив №34, (на разделительной полосе), к ул. Российская</div></div>`)[0];
+                popup_d0c3c1bb7658618df2fbf602723a322a.setContent(html_bb037bea95cbe84c10d3d9b4b13a3aff);
+            
+        
+
+        circle_marker_5da8847d518e48d8f72c10133732fac6.bindPopup(popup_d0c3c1bb7658618df2fbf602723a322a)
+        ;
+
+        
+    
+    
+            circle_marker_5da8847d518e48d8f72c10133732fac6.bindTooltip(
+                `<div>
+                     г. Краснодар, ЗИП, ул. 40 лет Победы, напротив №34, (на разделительной полосе), к ул. Российская
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6f1cb16e1f6642dca23e701d1d5f39fb = L.circleMarker(
+                [45.061759, 38.961127],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_72dbfc65a882e3ff9578a9e8a1a08aa2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a533e01233a6e8029c845f8e20a7cd8b = $(`<div id="html_a533e01233a6e8029c845f8e20a7cd8b" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, ФМР, ул. Тургенева, напротив №155, (на разделительной полосе), к ул. Дзержинского</div></div>`)[0];
+                popup_72dbfc65a882e3ff9578a9e8a1a08aa2.setContent(html_a533e01233a6e8029c845f8e20a7cd8b);
+            
+        
+
+        circle_marker_6f1cb16e1f6642dca23e701d1d5f39fb.bindPopup(popup_72dbfc65a882e3ff9578a9e8a1a08aa2)
+        ;
+
+        
+    
+    
+            circle_marker_6f1cb16e1f6642dca23e701d1d5f39fb.bindTooltip(
+                `<div>
+                     г. Краснодар, ФМР, ул. Тургенева, напротив №155, (на разделительной полосе), к ул. Дзержинского
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4c4a4705e9426ca696915e0003f980b1 = L.circleMarker(
+                [45.034417, 39.019245],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_afc3992f3fe94784de060efa1c73af55 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7694a72850cbfb406cd4c7af1c9de3b2 = $(`<div id="html_7694a72850cbfb406cd4c7af1c9de3b2" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, ШКОЛЬНЫЙ, ул. Северная напротив ул. Филатова, №37, (на разделительной полосе), к ул. Уральская, ТРЦ СБС</div></div>`)[0];
+                popup_afc3992f3fe94784de060efa1c73af55.setContent(html_7694a72850cbfb406cd4c7af1c9de3b2);
+            
+        
+
+        circle_marker_4c4a4705e9426ca696915e0003f980b1.bindPopup(popup_afc3992f3fe94784de060efa1c73af55)
+        ;
+
+        
+    
+    
+            circle_marker_4c4a4705e9426ca696915e0003f980b1.bindTooltip(
+                `<div>
+                     г. Краснодар, ШКОЛЬНЫЙ, ул. Северная напротив ул. Филатова, №37, (на разделительной полосе), к ул. Уральская, ТРЦ СБС
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_14e547677494f4ae5ae79f49147e169e = L.circleMarker(
+                [45.018406, 39.100354],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_e7e7c48687cfda04a1d230bc41162aca = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2fbc5cf2af559c14c799950bc1d4341b = $(`<div id="html_2fbc5cf2af559c14c799950bc1d4341b" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, ПМР, ул. Фадеева ( рядом с домом 207). Направление в центр, ул. Мачуги</div></div>`)[0];
+                popup_e7e7c48687cfda04a1d230bc41162aca.setContent(html_2fbc5cf2af559c14c799950bc1d4341b);
+            
+        
+
+        circle_marker_14e547677494f4ae5ae79f49147e169e.bindPopup(popup_e7e7c48687cfda04a1d230bc41162aca)
+        ;
+
+        
+    
+    
+            circle_marker_14e547677494f4ae5ae79f49147e169e.bindTooltip(
+                `<div>
+                     г. Краснодар, ПМР, ул. Фадеева ( рядом с домом 207). Направление в центр, ул. Мачуги
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf8c29f92206c5595821565178e74431 = L.circleMarker(
+                [45.028057, 38.959366],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_4066a78fdec33073e21b7315ee428b8f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ff58de6ea61e4e7dc6589106f869b9cc = $(`<div id="html_ff58de6ea61e4e7dc6589106f869b9cc" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, ЦЕНТР, ул. Кубанская Набережная, вблизи №7, к ул. Мира</div></div>`)[0];
+                popup_4066a78fdec33073e21b7315ee428b8f.setContent(html_ff58de6ea61e4e7dc6589106f869b9cc);
+            
+        
+
+        circle_marker_bf8c29f92206c5595821565178e74431.bindPopup(popup_4066a78fdec33073e21b7315ee428b8f)
+        ;
+
+        
+    
+    
+            circle_marker_bf8c29f92206c5595821565178e74431.bindTooltip(
+                `<div>
+                     г. Краснодар, ЦЕНТР, ул. Кубанская Набережная, вблизи №7, к ул. Мира
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_000a6c897f746e0e74ae5ec83fe3823a = L.circleMarker(
+                [45.033485, 39.02324],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_ddfb940a2c5c1da8b6aa02bfdc3501c9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b6ebb12c541917ec6e656c8edf4c2068 = $(`<div id="html_b6ebb12c541917ec6e656c8edf4c2068" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, ЦЕНТР, ул. Северная, напротив ул. Филатова, 79, к ул. Уральская, ТРЦ СБС</div></div>`)[0];
+                popup_ddfb940a2c5c1da8b6aa02bfdc3501c9.setContent(html_b6ebb12c541917ec6e656c8edf4c2068);
+            
+        
+
+        circle_marker_000a6c897f746e0e74ae5ec83fe3823a.bindPopup(popup_ddfb940a2c5c1da8b6aa02bfdc3501c9)
+        ;
+
+        
+    
+    
+            circle_marker_000a6c897f746e0e74ae5ec83fe3823a.bindTooltip(
+                `<div>
+                     г. Краснодар, ЦЕНТР, ул. Северная, напротив ул. Филатова, 79, к ул. Уральская, ТРЦ СБС
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98e54745c8520ffd7fb14e167e138035 = L.circleMarker(
+                [45.057992, 38.92757],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_722ed8f0e92897c33aa9a441cf1a13dc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_336b9a6442cc71207fabffc4768a5368 = $(`<div id="html_336b9a6442cc71207fabffc4768a5368" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, СМР, ул. Красных Партизан, напротив №173 (Табрис), к ул. Тургенева</div></div>`)[0];
+                popup_722ed8f0e92897c33aa9a441cf1a13dc.setContent(html_336b9a6442cc71207fabffc4768a5368);
+            
+        
+
+        circle_marker_98e54745c8520ffd7fb14e167e138035.bindPopup(popup_722ed8f0e92897c33aa9a441cf1a13dc)
+        ;
+
+        
+    
+    
+            circle_marker_98e54745c8520ffd7fb14e167e138035.bindTooltip(
+                `<div>
+                     г. Краснодар, СМР, ул. Красных Партизан, напротив №173 (Табрис), к ул. Тургенева
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_95e79fde8265b5abb56ab63f32f5ba83 = L.circleMarker(
+                [45.082933, 38.975569],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_587b8955446675de5ed2906fbecbede8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_317b946e6a66a27a7e4d96668ed20588 = $(`<div id="html_317b946e6a66a27a7e4d96668ed20588" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, 9-Й КИЛОМЕТР, ул. Дзержинского, вблизи №64 дробь 2, к ТРЦ Красная Площадь</div></div>`)[0];
+                popup_587b8955446675de5ed2906fbecbede8.setContent(html_317b946e6a66a27a7e4d96668ed20588);
+            
+        
+
+        circle_marker_95e79fde8265b5abb56ab63f32f5ba83.bindPopup(popup_587b8955446675de5ed2906fbecbede8)
+        ;
+
+        
+    
+    
+            circle_marker_95e79fde8265b5abb56ab63f32f5ba83.bindTooltip(
+                `<div>
+                     г. Краснодар, 9-Й КИЛОМЕТР, ул. Дзержинского, вблизи №64 дробь 2, к ТРЦ Красная Площадь
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_866938557056210d6efea0fb96dd54fc = L.circleMarker(
+                [45.0136, 39.08248],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_51248fad498b93e2f9923460c0ec6997 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_cd090a102903a029c015e94168c08ac2 = $(`<div id="html_cd090a102903a029c015e94168c08ac2" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, ГМР, Мачуги, 80, Направление к ул.Бородинская, ОЗ МОЛЛ</div></div>`)[0];
+                popup_51248fad498b93e2f9923460c0ec6997.setContent(html_cd090a102903a029c015e94168c08ac2);
+            
+        
+
+        circle_marker_866938557056210d6efea0fb96dd54fc.bindPopup(popup_51248fad498b93e2f9923460c0ec6997)
+        ;
+
+        
+    
+    
+            circle_marker_866938557056210d6efea0fb96dd54fc.bindTooltip(
+                `<div>
+                     г. Краснодар, ГМР, Мачуги, 80, Направление к ул.Бородинская, ОЗ МОЛЛ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6059121da4eafee4325deb0de5fa8eee = L.circleMarker(
+                [45.085137, 38.9896],
+                {"bubblingMouseEvents": true, "color": "#1677d2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffff", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1.5}
+            ).addTo(map_827ecb12ac5b032f5dbf86af902b84e3);
+        
+    
+        var popup_310053ea9d14d4c5209c4e052b19d0ca = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b28169d81dd0a2a665e56a612c510abb = $(`<div id="html_b28169d81dd0a2a665e56a612c510abb" style="width: 100.0%; height: 100.0%;"><div style='max-width:320px;overflow-wrap:anywhere'>г. Краснодар, ул. Ростовское шоссе, рядом с №21, в центр</div></div>`)[0];
+                popup_310053ea9d14d4c5209c4e052b19d0ca.setContent(html_b28169d81dd0a2a665e56a612c510abb);
+            
+        
+
+        circle_marker_6059121da4eafee4325deb0de5fa8eee.bindPopup(popup_310053ea9d14d4c5209c4e052b19d0ca)
+        ;
+
+        
+    
+    
+            circle_marker_6059121da4eafee4325deb0de5fa8eee.bindTooltip(
+                `<div>
+                     г. Краснодар, ул. Ростовское шоссе, рядом с №21, в центр
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            map_827ecb12ac5b032f5dbf86af902b84e3.fitBounds(
+                [[45.0136, 38.92757], [45.085137, 39.100354]],
+                {}
+            );
+        
+</script>
+</html>
